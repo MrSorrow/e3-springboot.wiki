@@ -1,4 +1,4 @@
-### 搭建工程
+## 搭建工程
 
 1. Intellj IDEA创建空项目(New Project) ***e3-springboot***；
 
@@ -57,7 +57,7 @@
    </plugins>
    ```
 
-### 安装MySQL
+## 安装MySQL
 
 1. [CentOS7安装Docker CE](https://docs.docker.com/install/linux/docker-ce/centos/)；
 
@@ -95,9 +95,9 @@
 
 5. 客户端（Navicat）连接MySQL容器。
 
-   ![连接MySQL容器](readme.assets/1533463518112.png)
+   ![连接MySQL容器](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533463518112.png)
 
-### 整合MyBatis
+## 整合MyBatis
 
 1. *e3-parent* 定义相关依赖；
 
@@ -146,11 +146,11 @@
        type: com.alibaba.druid.pool.DruidDataSource
    ```
 
-### 工程测试
+## 工程测试
 
 1. 将所有mapper接口和xml文件拷贝至 *e3-manager-dao* 工程下；
 
-   ![拷贝mapper接口和xml](readme.assets/1533463803724.png)
+   ![拷贝mapper接口和xml](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533463803724.png)
 
 2. 在 *e3-manager-web* 下 `resource/mybatis `文件夹中创建 `SqlMapConfig.xml` 配置文件；
 
@@ -180,11 +180,11 @@
 
 4. 分别在 *e3-manager-interface*、*e3-manager-service*、*e3-manager-web* 中创建对应的 `TbItemService`、`TbItemServiceImpl`、`TbItemController` 文件，具体查看项目源码。
 
-### 引入Dubbo
+## 引入Dubbo
 
 1. 整改 *e3-manager-web*，修改其 parent 为 *e3-parent*，使得其与 *e3-manager* 同级，将service层依赖修改为依赖 *e3-manager-interface*；
 
-   ![重构项目结构](readme.assets/1533479261640.png)
+   ![重构项目结构](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533479261640.png)
 
 2. [拉取ZooKeeper镜像](https://hub.docker.com/_/zookeeper/)；
 
@@ -298,7 +298,7 @@
 
 10. 将 *e3-manager-pojo* 中的实体类实现序列化接口，便于Dubbo进行二进制传输。
 
-### Dubbo监控中心
+## Dubbo监控中心
 
 1. 下载dubbo-admin工程 [incubator-dubbo-ops](https://github.com/apache/incubator-dubbo-ops)；
 
@@ -312,7 +312,7 @@
 
 4. 运行模块（可能会报错关于 `toString` 方法，自己重写即可）。
 
-### 图片服务器
+## 图片服务器
 
 1. 了解[Nginx](https://blog.csdn.net/bskfnvjtlyzmv867/article/details/80682470)与[FastDFS](https://blog.csdn.net/bskfnvjtlyzmv867/article/details/80714435)；
 
@@ -357,7 +357,7 @@
     docker restart taotao-fastdfs-storage
    ```
 
-   ![修改nginx的配置](readme.assets/1533552450826.png)
+   ![修改nginx的配置](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533552450826.png)
 
 6. 开启防火墙 80、8080、22122、23000四个端口；
 
@@ -384,9 +384,9 @@
    }
    ```
 
-   ![图片上传测试](readme.assets/1533734963606.png)
+   ![图片上传测试](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533734963606.png)
 
-### 安装Redis
+## 安装Redis
 
 [了解 Redis 相关基础知识](https://blog.csdn.net/bskfnvjtlyzmv867/article/details/80834857)；
 
@@ -408,7 +408,7 @@
 
 4. 测试连接。
 
-   ![连接redis容器](readme.assets/1533822195893.png)
+   ![连接redis容器](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533822195893.png)
 
 **安装集群版Redis**（一主两备）
 
@@ -456,9 +456,9 @@
    127.0.0.1:6379> info
    ```
 
-   ![redis集群主机](readme.assets/1533868247889.png)
+   ![redis集群主机](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533868247889.png)
 
-### Solr检索
+## Solr检索
 
 [了解 Solr 服务相关基础知识](https://blog.csdn.net/bskfnvjtlyzmv867/article/details/80940089)
 
@@ -496,11 +496,11 @@
 
    - 进入创建的 *solrcore: collection1* 配置目录 `/opt/solr/server/solr/collection1/conf` ，修改 `solrconfig.xml` 添加 *smartcn* 包的 `lib` 标签；
 
-     ![修改路径添加jar包](readme.assets/1533956354821.png)
+     ![修改路径添加jar包](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533956354821.png)
 
    - 在 `managed-schema` 中添加中文分词的 FieldType ；
 
-     ![添加FieldType](readme.assets/1533956813132.png)
+     ![添加FieldType](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533956813132.png)
 
    - 上传配置，重启solr服务。
 
@@ -510,7 +510,7 @@
      docker restart taotao-solr
      ```
 
-     ![中文分词](readme.assets/1533958046199.png)
+     ![中文分词](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533958046199.png)
 
 
 **安装集群版Solr**
@@ -598,7 +598,7 @@
 
 5. 验证搭建结果，访问 http://ip:8984/ 、http://ip:8985/ 、http://ip:8986/ 或 http://ip:8987/；
 
-   ![6个容器](readme.assets/1534029865080.png)
+   ![6个容器](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534029865080.png)
 
 6. 上传配置文件 conf 到 ZooKeeper 中心；
 
@@ -636,7 +636,7 @@
    - [http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection1&numShards=2&replicationFactor=2 ](http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection1&numShards=2&replicationFactor=2)
    - [http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection2&numShards=2&replicationFactor=2&collection.configName=taotao-solrcloud-conf ](http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection2&numShards=2&replicationFactor=2&collection.configName=taotao-solrcloud-conf)
 
-   ![1534042027961](readme.assets/1534042027961.png)
+   ![1534042027961](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534042027961.png)
 
 10. 重新载入ZooKeeper更新后的配置文件。
 
@@ -644,7 +644,7 @@
 
     [http://192.168.18.129:8987/solr/admin/collections?action=RELOAD&name=collection2](http://192.168.18.129:8987/solr/admin/collections?action=RELOAD&name=collection2)
 
-### 展示首页
+## 展示首页
 
 1. 引入Thymeleaf模板引擎依赖；
 
@@ -675,23 +675,23 @@
    }
    ```
 
-### 后台功能
+## 后台功能
 
 1. 修改jsp添加所有需要的页面模板；
 
 2. 查询商品列表；
 
-   ![查询商品列表](readme.assets/1533548371171.png)
+   ![查询商品列表](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533548371171.png)
 
 3. 新增商品选择类目（查询商品分类）；
 
-   ![查询商品分类](readme.assets/1533549556456.png)
+   ![查询商品分类](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533549556456.png)
 
 4. 图片上传（Spring Boot读取自定义properties）；
 
 5. 商品添加数据库。
 
-### CMS系统
+## CMS系统
 
 1. 搭建 *e3-content* 聚合工程，包含两个模块: *e3-content-interface*、*e3-content-service* (类似 *e3-manager*）;
 
@@ -699,9 +699,9 @@
 
 3. 分类进行查询、新增内容。
 
-   ![CMS系统](readme.assets/1533820792583.png)
+   ![CMS系统](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533820792583.png)
 
-### 前台工程
+## 前台工程
 
 1. 搭建 *e3-portal-web* 工程，类似 *e3-manager-web* ；
 
@@ -713,9 +713,9 @@
 
 5. 首页展示轮播图，添加redis缓存；
 
-   ![前台首页](readme.assets/1533904559336.png)
+   ![前台首页](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533904559336.png)
 
-### 搜索服务
+## 搜索服务
 
 1. 搭建 *e3-search* 聚合工程，包含两个模块: *e3-search-interface*、*e3-content-service* (类似 *e3-content*）;
 
@@ -767,9 +767,9 @@
 
 5. *e3-content-service* 进行发布服务，*e3-manager-web* 进行调用。
 
-   ![商品导入索引库](readme.assets/1533984530928.png)
+   ![商品导入索引库](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533984530928.png)
 
-### 搜索前端
+## 搜索前端
 
 1. 创建 *e3-search-web* 工程，类似 *e3-portal-web*；
 
@@ -777,9 +777,9 @@
 
 3. *e3-search-web* 调用服务，前端进行搜索。
 
-   ![搜索摄像机关键词](readme.assets/1533998914027.png)
+   ![搜索摄像机关键词](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533998914027.png)
 
-### ActiveMQ
+## ActiveMQ
 
 1. [拉取 ActiveMQ 镜像](https://hub.docker.com/r/webcenter/activemq/)；
 
@@ -952,7 +952,7 @@
    }
    ```
 
-### 商品详情
+## 商品详情
 
 1. 搭建 *e3-item-web* 模块（类似 *e3-portal-web* ）；
 
@@ -962,9 +962,9 @@
 
 4. 利用 Thymeleaf 模板展示商品详情页面。
 
-   ![商品详情页面](readme.assets/1534205759032.png)
+   ![商品详情页面](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534205759032.png)
 
-### 页面静态化
+## 页面静态化
 
 1. 利用 Thymeleaf 进行商品详情页面的静态化；
 
@@ -1013,7 +1013,7 @@
 
 3. 利用 Nginx 服务器，实现静态页面访问。
 
-### 单点登录
+## 单点登录
 
 1. 搭建 *e3-sso* 聚合工程，包含 *e3-sso-interface* 和 *e3-sso-service* 两个模块（类似 *e3-content* ）；
 
@@ -1025,11 +1025,11 @@
 
 5. 利用 Redis 模拟SessionID 实现分布式系统 Session 同步共享（蓝底部分）；
 
-   ![SSO系统实现逻辑](readme.assets/sso系统逻辑.jpg)
+   ![SSO系统实现逻辑](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/sso系统逻辑.jpg)
 
 6. 其他系统调用*SSO*服务根据 token 查询用户信息（跨域请求）。
 
-### 购物车模块
+## 购物车模块
 
 1. 搭建 *e3-cart* 聚合工程，包含 *e3-cart-interface* 和 *e3-cart-service* 两个模块（类似 *e3-sso* ）；
 
@@ -1043,12 +1043,11 @@
 
 6. 用户登录后，利用Redis保存用户购物车信息，并与Cookie中进行合并。
 
-   ![购物车页面](readme.assets/1534383316382.png)
+   ![购物车页面](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534383316382.png)
 
-### 订单系统
+## 订单系统
 
 1. 搭建 *e3-order* 聚合工程，包含 *e3-order-interface* 和 *e3-order-service* 两个模块；
 2. 搭建 *e3-order-web* 前台订单模块；
 3. 利用 Redis 生成订单号；
 4. 创建订单，保存至数据库。
-
