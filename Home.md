@@ -95,7 +95,7 @@
 
 5. 客户端（Navicat）连接MySQL容器。
 
-   ![连接MySQL容器](![](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533463803724.png))
+   ![连接MySQL容器](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533463518112.png)
 
 ## 整合MyBatis
 
@@ -150,7 +150,7 @@
 
 1. 将所有mapper接口和xml文件拷贝至 *e3-manager-dao* 工程下；
 
-   ![拷贝mapper接口和xml](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533463803724.png)
+   ![拷贝mapper接口和xml](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533463803724.png)
 
 2. 在 *e3-manager-web* 下 `resource/mybatis `文件夹中创建 `SqlMapConfig.xml` 配置文件；
 
@@ -184,7 +184,7 @@
 
 1. 整改 *e3-manager-web*，修改其 parent 为 *e3-parent*，使得其与 *e3-manager* 同级，将service层依赖修改为依赖 *e3-manager-interface*；
 
-   ![重构项目结构](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533479261640.png)
+   ![重构项目结构](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533479261640.png)
 
 2. [拉取ZooKeeper镜像](https://hub.docker.com/_/zookeeper/)；
 
@@ -357,7 +357,7 @@
     docker restart taotao-fastdfs-storage
    ```
 
-   ![修改nginx的配置](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533552450826.png)
+   ![修改nginx的配置](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533552450826.png)
 
 6. 开启防火墙 80、8080、22122、23000四个端口；
 
@@ -384,7 +384,7 @@
    }
    ```
 
-   ![图片上传测试](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533734963606.png)
+   ![图片上传测试](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533734963606.png)
 
 ## 安装Redis
 
@@ -408,7 +408,7 @@
 
 4. 测试连接。
 
-   ![连接redis容器](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533822195893.png)
+   ![连接redis容器](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533822195893.png)
 
 **安装集群版Redis**（一主两备）
 
@@ -456,7 +456,7 @@
    127.0.0.1:6379> info
    ```
 
-   ![redis集群主机](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533868247889.png)
+   ![redis集群主机](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533868247889.png)
 
 ## Solr检索
 
@@ -496,11 +496,11 @@
 
    - 进入创建的 *solrcore: collection1* 配置目录 `/opt/solr/server/solr/collection1/conf` ，修改 `solrconfig.xml` 添加 *smartcn* 包的 `lib` 标签；
 
-     ![修改路径添加jar包](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533956354821.png)
+     ![修改路径添加jar包](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533956354821.png)
 
    - 在 `managed-schema` 中添加中文分词的 FieldType ；
 
-     ![添加FieldType](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533956813132.png)
+     ![添加FieldType](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533956813132.png)
 
    - 上传配置，重启solr服务。
 
@@ -510,7 +510,7 @@
      docker restart taotao-solr
      ```
 
-     ![中文分词](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533958046199.png)
+     ![中文分词](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533958046199.png)
 
 
 **安装集群版Solr**
@@ -598,7 +598,7 @@
 
 5. 验证搭建结果，访问 http://ip:8984/ 、http://ip:8985/ 、http://ip:8986/ 或 http://ip:8987/；
 
-   ![6个容器](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534029865080.png)
+   ![6个容器](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1534029865080.png)
 
 6. 上传配置文件 conf 到 ZooKeeper 中心；
 
@@ -636,7 +636,7 @@
    - [http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection1&numShards=2&replicationFactor=2 ](http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection1&numShards=2&replicationFactor=2)
    - [http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection2&numShards=2&replicationFactor=2&collection.configName=taotao-solrcloud-conf ](http://192.168.18.129:8987/solr/admin/collections?action=CREATE&name=collection2&numShards=2&replicationFactor=2&collection.configName=taotao-solrcloud-conf)
 
-   ![1534042027961](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534042027961.png)
+   ![1534042027961](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1534042027961.png)
 
 10. 重新载入ZooKeeper更新后的配置文件。
 
@@ -681,11 +681,11 @@
 
 2. 查询商品列表；
 
-   ![查询商品列表](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533548371171.png)
+   ![查询商品列表](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533548371171.png)
 
 3. 新增商品选择类目（查询商品分类）；
 
-   ![查询商品分类](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533549556456.png)
+   ![查询商品分类](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533549556456.png)
 
 4. 图片上传（Spring Boot读取自定义properties）；
 
@@ -699,7 +699,7 @@
 
 3. 分类进行查询、新增内容。
 
-   ![CMS系统](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533820792583.png)
+   ![CMS系统](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533820792583.png)
 
 ## 前台工程
 
@@ -713,7 +713,7 @@
 
 5. 首页展示轮播图，添加redis缓存；
 
-   ![前台首页](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533904559336.png)
+   ![前台首页](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533904559336.png)
 
 ## 搜索服务
 
@@ -767,7 +767,7 @@
 
 5. *e3-content-service* 进行发布服务，*e3-manager-web* 进行调用。
 
-   ![商品导入索引库](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533984530928.png)
+   ![商品导入索引库](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533984530928.png)
 
 ## 搜索前端
 
@@ -777,7 +777,7 @@
 
 3. *e3-search-web* 调用服务，前端进行搜索。
 
-   ![搜索摄像机关键词](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533998914027.png)
+   ![搜索摄像机关键词](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1533998914027.png)
 
 ## ActiveMQ
 
@@ -962,7 +962,7 @@
 
 4. 利用 Thymeleaf 模板展示商品详情页面。
 
-   ![商品详情页面](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534205759032.png)
+   ![商品详情页面](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1534205759032.png)
 
 ## 页面静态化
 
@@ -1025,7 +1025,7 @@
 
 5. 利用 Redis 模拟SessionID 实现分布式系统 Session 同步共享（蓝底部分）；
 
-   ![SSO系统实现逻辑](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/sso系统逻辑.jpg)
+   ![SSO系统实现逻辑](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/sso系统逻辑.jpg)
 
 6. 其他系统调用*SSO*服务根据 token 查询用户信息（跨域请求）。
 
@@ -1043,7 +1043,7 @@
 
 6. 用户登录后，利用Redis保存用户购物车信息，并与Cookie中进行合并。
 
-   ![购物车页面](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1534383316382.png)
+   ![购物车页面](https://raw.githubusercontent.com/wiki/MrSorrow/e3-springboot/readme.assets/1534383316382.png)
 
 ## 订单系统
 
