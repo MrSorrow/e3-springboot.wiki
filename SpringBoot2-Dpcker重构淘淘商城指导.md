@@ -95,7 +95,7 @@
 
 5. 客户端（Navicat）连接MySQL容器。
 
-   ![连接MySQL容器](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533463518112.png)
+   ![连接MySQL容器](![](https://github.com/MrSorrow/e3-springboot/tree/master/readme.assets/1533463803724.png))
 
 ## 整合MyBatis
 
